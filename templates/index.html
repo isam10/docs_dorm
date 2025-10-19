@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Converter & Merger</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <h1 class="sidebar-title">📄 DocConverter</h1>
+            <p class="sidebar-subtitle">Professional Tools</p>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <button class="nav-item active" data-operation="pdf-merge">
+                <span class="nav-icon">📑</span>
+                <span class="nav-text">Merge PDFs</span>
+            </button>
+            
+            <button class="nav-item" data-operation="pdf-to-docx">
+                <span class="nav-icon">🔄</span>
+                <span class="nav-text">PDF → DOCX</span>
+            </button>
+            
+            <button class="nav-item" data-operation="images-to-pdf">
+                <span class="nav-icon">�️</span>
+                <span class="nav-text">Images → PDF</span>
+            </button>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <div class="footer-item">🔒 Auto-delete after 1hr</div>
+            <div class="footer-item">📦 Max: 200MB</div>
+            <div class="footer-item">✨ 300 DPI Quality</div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- PDF Merge Section -->
+        <section class="operation-section active" id="pdf-merge-section">
+            <div class="section-header">
+                <h1 class="section-title">📑 Merge PDF Files</h1>
+                <p class="section-description">Combine multiple PDF files into one document while preserving original quality</p>
+            </div>
+            
+            <div class="content-card">
+                <div class="drop-zone" id="pdf-merge-drop" data-operation="pdf-merge">
+                    <div class="drop-zone-content">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <p class="drop-text">Drag & drop PDF files here</p>
+                        <p class="drop-text-or">or</p>
+                        <label class="file-input-label">
+                            <input type="file" class="file-input" id="pdf-merge-input" accept=".pdf" multiple>
+                            <span class="btn btn-secondary">Choose Files</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="file-list" id="pdf-merge-files"></div>
+                
+                <div class="ordering-hint" id="pdf-ordering-hint" style="display: none;">
+                    <p>💡 <strong>Tip:</strong> Drag files to reorder them. PDFs will be merged in this order.</p>
+                </div>
+                
+                <button class="btn btn-primary" id="pdf-merge-btn" disabled>
+                    <span class="btn-text">Merge PDF Files</span>
+                    <span class="btn-loader"></span>
+                </button>
+                
+                <div class="progress-container" id="pdf-merge-progress" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="pdf-merge-progress-fill"></div>
+                    </div>
+                    <p class="progress-text" id="pdf-merge-progress-text">Processing...</p>
+                </div>
+                
+                <div class="result-container" id="pdf-merge-result" style="display: none;"></div>
+            </div>
+        </section>
+
+        <!-- PDF to DOCX Section -->
+        <section class="operation-section" id="pdf-to-docx-section">
+            <div class="section-header">
+                <h1 class="section-title">🔄 Convert PDF to DOCX</h1>
+                <p class="section-description">Convert PDF files to editable Word documents with high accuracy (85-95% layout preservation)</p>
+            </div>
+            
+            <div class="content-card">
+                <div class="drop-zone" id="pdf-to-docx-drop" data-operation="pdf-to-docx">
+                    <div class="drop-zone-content">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <p class="drop-text">Drag & drop PDF file here</p>
+                        <p class="drop-text-or">or</p>
+                        <label class="file-input-label">
+                            <input type="file" class="file-input" id="pdf-to-docx-input" accept=".pdf">
+                            <span class="btn btn-secondary">Choose File</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="file-list" id="pdf-to-docx-files"></div>
+                
+                <button class="btn btn-primary" id="pdf-to-docx-btn" disabled>
+                    <span class="btn-text">Convert to DOCX</span>
+                    <span class="btn-loader"></span>
+                </button>
+                
+                <div class="progress-container" id="pdf-to-docx-progress" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="pdf-to-docx-progress-fill"></div>
+                    </div>
+                    <p class="progress-text" id="pdf-to-docx-progress-text">Converting...</p>
+                </div>
+                
+                <div class="result-container" id="pdf-to-docx-result" style="display: none;"></div>
+            </div>
+        </section>
+
+        <!-- DOCX to PDF Section - REMOVED -->
+        
+        <!-- Images to PDF Section -->
+        <section class="operation-section" id="images-to-pdf-section">
+            <div class="section-header">
+                <h1 class="section-title">�️ Convert Images to PDF</h1>
+                <p class="section-description">Select multiple images, arrange them in order, and create a single PDF file</p>
+            </div>
+            
+            <div class="content-card">
+                <div class="drop-zone" id="images-to-pdf-drop" data-operation="images-to-pdf">
+                    <div class="drop-zone-content">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <p class="drop-text">Drag & drop images here</p>
+                        <p class="drop-text-sub">JPG, PNG, GIF, BMP, WEBP supported</p>
+                        <p class="drop-text-or">or</p>
+                        <label class="file-input-label">
+                            <input type="file" class="file-input" id="images-to-pdf-input" accept="image/*" multiple>
+                            <span class="btn btn-secondary">Choose Images</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="images-preview" id="images-to-pdf-preview">
+                    <!-- Images will be displayed here with drag-and-drop ordering -->
+                </div>
+                
+                <div class="ordering-hint" id="images-ordering-hint" style="display: none;">
+                    <p>💡 <strong>Tip:</strong> Drag images to reorder them. The PDF will be created in this order.</p>
+                </div>
+                
+                <button class="btn btn-primary" id="images-to-pdf-btn" disabled>
+                    <span class="btn-text">Create PDF from Images</span>
+                    <span class="btn-loader"></span>
+                </button>
+                
+                <div class="progress-container" id="images-to-pdf-progress" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="images-to-pdf-progress-fill"></div>
+                    </div>
+                    <p class="progress-text" id="images-to-pdf-progress-text">Creating PDF...</p>
+                </div>
+                
+                <div class="result-container" id="images-to-pdf-result" style="display: none;"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
